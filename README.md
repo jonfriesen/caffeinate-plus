@@ -92,7 +92,7 @@ noctalia msg plugin jonfriesen/caffeinate-plus:service all status         # writ
 - **Files written:** in the plugin's data directory, `state.json`, so a session survives a plugin reload, and `lid-heartbeat`, touched every 10 seconds while the lid is held. The service stops the lid unit and removes the heartbeat whenever it exits for anything other than a reload, so even if noctalia crashes or is killed the lid is released within about 30 seconds. `state.json` is deleted when the plugin is disabled or uninstalled. The saved brightness fraction goes to `$XDG_RUNTIME_DIR/caffeinate-plus-brightness` and is removed once restored; exiting the service also restores it.
 - **Lid-close limits:** the inhibitor doesn't block a suspend you ask for yourself (power menu, `systemctl suspend`), and the plugin doesn't change `logind.conf`. To release it, turn off **Ignore lid close** or end the session; while a session runs, the plugin restarts a unit that was stopped by hand. If noctalia isn't running, `systemctl --user stop caffeinate-plus-lid.service` releases it.
 - **Timer:** it uses a wall-clock end time, so time spent suspended counts toward it.
-- **Compositors:** the plugin doesn't depend on the compositor. It has been tested on Hyprland with Noctalia v5.6.0.
+- **Compositors:** the plugin doesn't depend on the compositor. It has been tested on Umbriel (Noctalia v5.5.0) and Hyprland (Noctalia v5.6.0).
 
 ## License
 
