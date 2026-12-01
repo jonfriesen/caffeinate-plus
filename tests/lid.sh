@@ -78,7 +78,7 @@ done
 first=$(invocation)
 touch -d '-60 sec' "$HEARTBEAT"
 # The unit sees the stale heartbeat within 5 s and exits; the plugin's next lid
-# poll (5 s) should start a new one. A new invocation id proves it restarted.
+# poll (`lid_poll_seconds`, 3 s by default) should start a new one. A new invocation id proves it restarted.
 for _ in $(seq 15); do
   [ "$(unit)" = active ] && [ "$(invocation)" != "$first" ] && break
   sleep 1
